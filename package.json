@@ -12,7 +12,7 @@
   "dependencies": {
     "@pinia/nuxt": "^0.11.3",
     "lucide-vue-next": "^1.0.0",
-    "nuxt": "^4.4.2",
+    "nuxt": "^4.7.1",
     "papaparse": "^5.5.3",
     "pinia": "^3.0.4",
     "vue": "^3.5.33",
@@ -20,5 +20,14 @@
   },
   "devDependencies": {
     "@types/papaparse": "^5.5.2"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
+    },
+    "minimatch": "^11.0.8"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }

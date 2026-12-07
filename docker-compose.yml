@@ -1,0 +1,24 @@
+services:
+  app:
+    container_name: ${APPNAME}
+    image: ${DOCKERREGISTRY}/${IMAGENAME}:${VERSION}
+    environment:
+      - APPNAME=${APPNAME}
+    restart: always
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${PROXYNET}"
+      - "traefik.http.routers.${APPNAME}.rule=${TRAEFIKDOMAINS}"
+      - "traefik.http.routers.${APPNAME}.entrypoints=https"
+      - "traefik.http.routers.${APPNAME}.tls=true"
+      - "traefik.http.routers.${APPNAME}.tls.certresolver=${CERTRESOLVER}"
+      - "traefik.http.services.${APPNAME}.loadbalancer.server.port=80"
+    volumes:
+      - ${APPFOLDER}/www:/usr/share/nginx/html
+
+networks:
+  proxy:
+    name: ${PROXYNET}
+    external: true
